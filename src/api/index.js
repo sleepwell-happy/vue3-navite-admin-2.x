@@ -10,7 +10,8 @@ import { request } from '@/utils'
 
 export default {
   // 获取用户信息
-  getUser: () => request.get('/user/detail'),
+  // getUser: () => request.get('/user/detail'),
+  getUser: data => request.post('/user/getUserInfo', data),
   // 刷新token
   refreshToken: () => request.get('/auth/refresh/token'),
   // 登出

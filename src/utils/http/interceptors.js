@@ -23,7 +23,7 @@ export function setupInterceptors(axiosInstance) {
       const needTip = config?.needTip !== false
 
       // 根据code处理对应的操作，并返回处理后的message
-      const message = resolveResError(code, data?.message ?? statusText, needTip)
+      const message = resolveResError(code, data?.msg ?? statusText, needTip)
 
       return Promise.reject({ code, message, error: data ?? response })
     }
@@ -43,7 +43,8 @@ function reqResolve(config) {
   const { accessToken } = useAuthStore()
   if (accessToken) {
     // token: Bearer + xxx
-    config.headers.Authorization = `Bearer ${accessToken}`
+    // config.headers.Authorization = `Bearer ${accessToken}`
+    config.headers.Authorization = `${accessToken}`
   }
 
   return config
@@ -57,7 +58,7 @@ async function resReject(error) {
   if (!error || !error.response) {
     const code = error?.code
     /** 根据code处理对应的操作，并返回处理后的message */
-    const message = resolveResError(code, error.message)
+    const message = resolveResError(code, error.msg)
     return Promise.reject({ code, message, error })
   }
 
@@ -65,6 +66,6 @@ async function resReject(error) {
   const code = data?.code ?? status
 
   const needTip = config?.needTip !== false
-  const message = resolveResError(code, data?.message ?? error.message, needTip)
+  const message = resolveResError(code, data?.msg ?? error.message, needTip)
   return Promise.reject({ code, message, error: error.response?.data || error.response })
 }

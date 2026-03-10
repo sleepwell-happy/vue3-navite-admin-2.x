@@ -10,6 +10,8 @@ import { request } from '@/utils'
 
 export default {
   toggleRole: data => request.post('/auth/role/toggle', data),
-  login: data => request.post('/auth/login', data, { needToken: false }),
+  // login: data => request.post('/auth/login', data, { needToken: false }),
+  login: data => request.post('/user/login', data),
   getUser: () => request.get('/user/detail'),
+  getCaptchaCode: () => request.get('/user/getCaptchaCode'),
 }

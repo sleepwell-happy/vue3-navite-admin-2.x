@@ -17,11 +17,13 @@ export const useAuthStore = defineStore('auth', {
     setToken({ accessToken }) {
       this.accessToken = accessToken
     },
+    // 一键把整个 store 恢复成【最初始的默认值】
     resetToken() {
       this.$reset()
     },
     toLogin() {
       const { router, route } = useRouterStore()
+      // 跳转到登录页 但不留下历史记录
       router.replace({
         path: '/login',
         query: route.query,
@@ -33,8 +35,11 @@ export const useAuthStore = defineStore('auth', {
       this.setToken(data)
     },
     resetLoginState() {
+      // 重置用户信息
       const { resetUser } = useUserStore()
+      // 重置路由状态
       const { resetRouter } = useRouterStore()
+
       const { resetPermission, accessRoutes } = usePermissionStore()
       const { resetTabs } = useTabStore()
       // 重置路由

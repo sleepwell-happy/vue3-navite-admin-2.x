@@ -12,8 +12,11 @@ import { isExternal } from '@/utils'
 
 export const usePermissionStore = defineStore('permission', {
   state: () => ({
+    // 动态路由
     accessRoutes: [],
+    // p原始权限列表
     permissions: [],
+    // 左侧菜单
     menus: [],
   }),
   actions: {
@@ -26,6 +29,7 @@ export const usePermissionStore = defineStore('permission', {
         .sort((a, b) => a.order - b.order)
     },
     getMenuItem(item, parent) {
+      // 1. 生成路由（同时会把路由 push 到 accessRoutes）
       const route = this.generateRoute(item, item.show ? null : parent?.key)
       if (item.enable && route.path && !route.path.startsWith('http'))
         this.accessRoutes.push(route)
@@ -57,6 +61,7 @@ export const usePermissionStore = defineStore('permission', {
         item.component = '/src/views/iframe/index.vue'
         item.path = `/iframe/${hyphenate(item.code)}`
       }
+      // 返回标准的 Vue 路由结构
       return {
         name: item.code,
         path: item.path,

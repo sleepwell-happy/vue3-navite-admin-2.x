@@ -105,6 +105,7 @@ import { useAuthStore } from '@/store'
 import { lStorage, throttle } from '@/utils'
 import api from './api'
 
+// lStorage手动普通存储 useStorage响应式存储页面使用
 const authStore = useAuthStore()
 const router = useRouter()
 const route = useRoute()
@@ -116,10 +117,15 @@ const loginInfo = ref({
 })
 
 const captchaUrl = ref('')
-const initCaptcha = throttle(() => {
-  captchaUrl.value = `${import.meta.env.VITE_AXIOS_BASE_URL}/auth/captcha?${Date.now()}`
+// const initCaptcha = throttle(async () => {
+//   // captchaUrl.value = `${import.meta.env.VITE_AXIOS_BASE_URL}/auth/captcha?${Date.now()}`
+// }, 500)
+const initCaptcha = throttle(async () => {
+  const { data } = await api.getCaptchaCode()
+  // 这里可以继续处理 data
+  captchaUrl.value = `data:image/svg+xml;utf8,${encodeURIComponent(data.image)}`
+  authStore.setToken({ accessToken: data.token })
 }, 500)
-
 const localLoginInfo = lStorage.get('loginInfo')
 if (localLoginInfo) {
   loginInfo.value.username = localLoginInfo.username || ''
